@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import PageBanner from "../shared/page-banner";
 import AnimatedStatistic from "../components/animated-statistic";
+import OutreachSlider from "../components/outreach-slider";
 import {
   outreachPhotos,
   outreachProvisions,
@@ -88,26 +88,7 @@ export default function CommunityOutreachPage() {
             Moments from our outreaches.
           </h2>
         </div>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {outreachPhotos.map((photo) => (
-            <li key={photo.src}>
-              <figure>
-                <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-muted">
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(min-width: 1152px) 264px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, calc(100vw - 48px)"
-                    className="object-cover"
-                  />
-                </div>
-                <figcaption className="mt-3 text-sm font-medium text-body-text">
-                  {photo.caption}
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
+        <OutreachSlider photos={outreachPhotos} />
 
         <figure className="mt-12">
           <video
