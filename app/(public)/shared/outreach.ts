@@ -14,6 +14,11 @@ export const outreachProvisions = [
 
 export const outreachPhotos = [
   {
+      src: "/outreachhomepage.jpeg",
+    alt: "Impact Lives volunteers carrying out tests for community members at the outreach laboratory tent",
+    caption: "Free laboratory tests",
+  },
+  {
     src: "/reni1.jpeg",
     alt: "Impact Lives volunteers carrying out tests for community members at the outreach laboratory tent",
     caption: "Free laboratory tests",

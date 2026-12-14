@@ -49,7 +49,7 @@ export default function AboutPage() {
         <br />
         at its heart.
       </PageBanner>
-      <section
+      {/* <section
         aria-label="Care at home"
         className="mx-auto w-full max-w-6xl flex-1 px-6 py-12 has-[section[aria-labelledby=hero-heading]]:py-0"
       >
@@ -63,19 +63,19 @@ export default function AboutPage() {
             className="object-cover object-[center_40%]"
           />
         </div>
-      </section>
+      </section> */}
 
       <section
         aria-labelledby="who-we-are-heading"
         className="grid items-center gap-10 py-20 px-6 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16"
       >
-        <div className="relative aspect-[4/5] bg-muted">
+        <div className="relative aspect-3/4 w-full overflow-hidden rounded-xl bg-muted">
           <Image
-            src="/aboutus.jpg"
+            src="/aboutusimage.jpeg"
             alt="An illustration of healthcare professionals supporting a patient"
             fill
             sizes="(min-width: 1152px) 468px, (min-width: 1024px) 42vw, calc(100vw - 48px)"
-            className="object-contain rounded-2xl"
+            className="object-cover"
           />
         </div>
         <div>
@@ -153,9 +153,9 @@ export default function AboutPage() {
             Transforming lives.
           </p>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
-            To become a globally trusted healthcare organization that
-            transforms lives through compassion, innovation, and excellence,
-            while empowering professionals to grow and lead.
+            To become a globally trusted healthcare organization that transforms
+            lives through compassion, innovation, and excellence, while
+            empowering professionals to grow and lead.
           </p>
         </div>
       </section>

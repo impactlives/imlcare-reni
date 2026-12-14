@@ -11,7 +11,7 @@ import {
   outreachSummary,
 } from "../shared/outreach";
 
-const [firstPhoto, secondPhoto] = outreachPhotos;
+const [firstPhoto] = outreachPhotos;
 
 export default function OutreachHighlight() {
   return (
@@ -63,24 +63,14 @@ export default function OutreachHighlight() {
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-4 sm:gap-5">
-          {[firstPhoto, secondPhoto].map((photo, index) => (
-            <div
-              key={photo.src}
-              className={cn(
-                "relative aspect-[3/4] overflow-hidden rounded-2xl bg-muted",
-                index === 1 && "mt-10 sm:mt-16",
-              )}
-            >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                sizes="(min-width: 1152px) 260px, (min-width: 1024px) 23vw, calc(50vw - 32px)"
-                className="object-cover"
-              />
-            </div>
-          ))}
+        <div className="relative mx-auto aspect-3/4 w-full max-w-md overflow-hidden rounded-2xl bg-muted">
+          <Image
+            src={firstPhoto.src}
+            alt={firstPhoto.alt}
+            fill
+            sizes="(min-width: 480px) 448px, calc(100vw - 32px)"
+            className="object-cover"
+          />
         </div>
       </div>
     </section>
