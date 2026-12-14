@@ -34,14 +34,14 @@ export default function CommunityOutreachPage() {
         <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
           <div>
             <p className="text-xs font-semibold tracking-[0.18em] text-primary sm:text-sm">
-              IMPACT LIVES OUTREACHES
+              IMPACT LIVES INITIATIVE
             </p>
             <h2
               id="outreach-impact-heading"
               className="mt-5 text-3xl leading-tight font-semibold tracking-tight text-foreground sm:text-4xl"
             >
-              Free healthcare,
-              <br /> right where people live.
+              Healthcare at your locality,
+              <br /> One life at a time.
             </h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               {outreachSummary}

@@ -41,21 +41,6 @@ const values = [
   },
 ];
 
-const teamPhotos = [
-  {
-    src: "/reni1.jpeg",
-    alt: "Impact Lives Care team members carrying out tests for community members",
-  },
-  {
-    src: "/reni4.jpeg",
-    alt: "Team members in gloves carrying out health screenings under a canopy",
-  },
-  {
-    src: "/reni3.jpeg",
-    alt: "Team members speaking with community members at an eye-check table",
-  },
-];
-
 export default function AboutPage() {
   return (
     <>
@@ -65,42 +50,32 @@ export default function AboutPage() {
         at its heart.
       </PageBanner>
       <section
-        aria-label="Our team at work"
-        className="mx-auto w-full max-w-6xl px-6"
+        aria-label="Care at home"
+        className="mx-auto w-full max-w-6xl flex-1 px-6 py-12 has-[section[aria-labelledby=hero-heading]]:py-0"
       >
-        <ul className="grid gap-4 sm:grid-cols-3 sm:gap-5">
-          {teamPhotos.map((photo, index) => (
-            <li
-              key={photo.src}
-              className={cn(
-                "relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted sm:aspect-[4/5]",
-                index > 0 && "hidden sm:block",
-              )}
-            >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                preload={index === 0}
-                sizes="(min-width: 1152px) 358px, (min-width: 640px) 31vw, calc(100vw - 48px)"
-                className="object-cover"
-              />
-            </li>
-          ))}
-        </ul>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted sm:aspect-[2/1] lg:aspect-[2.4/1]">
+          <Image
+            src="/hands.jpg"
+            alt="Healthcare professionals joining hands as a team"
+            fill
+            preload
+            sizes="(min-width: 1152px) 1104px, calc(100vw - 48px)"
+            className="object-cover object-[center_40%]"
+          />
+        </div>
       </section>
 
       <section
         aria-labelledby="who-we-are-heading"
-        className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 py-20 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16"
+        className="grid items-center gap-10 py-20 px-6 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16"
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
+        <div className="relative aspect-[4/5] bg-muted">
           <Image
-            src="/reni2.jpeg"
-            alt="An Impact Lives Care team member explaining medication to an elderly woman"
+            src="/aboutus.jpg"
+            alt="An illustration of healthcare professionals supporting a patient"
             fill
             sizes="(min-width: 1152px) 468px, (min-width: 1024px) 42vw, calc(100vw - 48px)"
-            className="object-cover"
+            className="object-contain rounded-2xl"
           />
         </div>
         <div>
@@ -151,9 +126,8 @@ export default function AboutPage() {
 
       <section
         aria-label="Our mission and vision"
-        className="mx-auto w-full max-w-6xl px-6"
+        className="grid overflow-hidden rounded-2xl px-6 border border-primary/10 bg-surface-purple md:grid-cols-2"
       >
-        <div className="grid overflow-hidden rounded-2xl border border-primary/10 bg-surface-purple md:grid-cols-2">
         <div className="p-8 sm:p-10 lg:p-12">
           <h2 className="text-xs font-semibold tracking-[0.18em] text-primary sm:text-sm">
             OUR MISSION
@@ -179,17 +153,16 @@ export default function AboutPage() {
             Transforming lives.
           </p>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
-            To become a globally trusted healthcare leader, transforming lives
-            through compassion, innovation and excellence while empowering
-            professionals to grow and lead.
+            To become a globally trusted healthcare organization that
+            transforms lives through compassion, innovation, and excellence,
+            while empowering professionals to grow and lead.
           </p>
-        </div>
         </div>
       </section>
 
       <section
         aria-labelledby="values-heading"
-        className="mx-auto w-full max-w-6xl px-6 pt-20 pb-20 text-center sm:pt-24 sm:pb-24"
+        className="pt-20 pb-8 px-20 text-center sm:pt-24 sm:pb-12"
       >
         <h2
           id="values-heading"

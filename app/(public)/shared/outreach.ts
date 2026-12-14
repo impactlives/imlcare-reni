@@ -6,8 +6,8 @@ export const outreachSummary =
   "In our Impact Lives outreaches, we have reached over 500 people with free check-ups, health coverage, medication and glasses.";
 
 export const outreachProvisions = [
-  { title: "Free check-ups", icon: Stethoscope },
-  { title: "Health coverage", icon: ShieldPlus },
+  { title: "Check-ups", icon: Stethoscope },
+  { title: "Health Education", icon: ShieldPlus },
   { title: "Medication", icon: Pill },
   // { title: "Glasses", icon: Glasses },
 ];

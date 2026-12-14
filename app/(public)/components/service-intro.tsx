@@ -55,7 +55,7 @@ const additionalServices = [
 ];
 
 const organizationServices = [
-  { title: "Healthcare Education", icon: BookOpen },
+  { title: "Health Education", icon: BookOpen },
   { title: "Organizational Wellness", icon: Building2 },
   { title: "Health Checks", icon: HeartPulse },
   { title: "Community Outreach", icon: Users, href: "/community-outreach" },
@@ -201,7 +201,9 @@ export default function ServiceIntro() {
                   />
                   <p className="flex items-center justify-between gap-2 text-sm font-medium text-white">
                     {title}
-                    {href && <ArrowRight className="size-4" aria-hidden="true" />}
+                    {href && (
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    )}
                   </p>
                 </>
               );

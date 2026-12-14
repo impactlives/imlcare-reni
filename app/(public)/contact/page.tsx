@@ -25,97 +25,99 @@ export default function ContactPage() {
       </PageBanner>
 
       <div className="mx-auto w-full max-w-5xl px-6">
-      <div className="grid overflow-hidden rounded-2xl border border-border bg-card text-card-foreground lg:grid-cols-[0.85fr_1.15fr]">
-        <section
-          aria-labelledby="get-in-touch-heading"
-          className="bg-surface-purple p-6 sm:p-10 lg:p-12"
-        >
-          <h2
-            id="get-in-touch-heading"
-            className="text-xs font-semibold tracking-[0.18em] text-primary sm:text-sm"
+        <div className="grid overflow-hidden rounded-2xl border border-border bg-card text-card-foreground lg:grid-cols-[0.85fr_1.15fr]">
+          <section
+            aria-labelledby="get-in-touch-heading"
+            className="bg-surface-purple p-6 sm:p-10 lg:p-12"
           >
-            GET IN TOUCH
-          </h2>
-          <dl className="mt-8 space-y-8">
-            <div className="relative pl-14">
-              <span className="absolute top-0 left-0 flex size-10 items-center justify-center rounded-xl bg-secondary text-primary">
-                <Mail className="size-5" aria-hidden="true" />
-              </span>
-              <dt className="text-sm font-medium text-muted-foreground">
-                Email
-              </dt>
-              <dd className="mt-2">
-                <a href="mailto:admin@imlcare.com" className={contactLinkClass}>
-                  admin@imlcare.com
-                </a>
-              </dd>
-            </div>
-            <div className="relative pl-14">
-              <span className="absolute top-0 left-0 flex size-10 items-center justify-center rounded-xl bg-secondary text-primary">
-                <Phone className="size-5" aria-hidden="true" />
-              </span>
-              <dt className="text-sm font-medium text-muted-foreground">
+            <h2
+              id="get-in-touch-heading"
+              className="text-xs font-semibold tracking-[0.18em] text-primary sm:text-sm"
+            >
+              GET IN TOUCH
+            </h2>
+            <dl className="mt-8 space-y-8">
+              <div className="relative pl-14">
+                <span className="absolute top-0 left-0 flex size-10 items-center justify-center rounded-xl bg-secondary text-primary">
+                  <Mail className="size-5" aria-hidden="true" />
+                </span>
+                <dt className="text-sm font-medium text-muted-foreground">
+                  Email
+                </dt>
+                <dd className="mt-2">
+                  <a
+                    href="mailto:admin@imlcare.com"
+                    className={contactLinkClass}
+                  >
+                    admin@imlcare.com
+                  </a>
+                </dd>
+              </div>
+              <div className="relative pl-14">
+                <span className="absolute top-0 left-0 flex size-10 items-center justify-center rounded-xl bg-secondary text-primary">
+                  <Phone className="size-5" aria-hidden="true" />
+                </span>
+                {/* <dt className="text-sm font-medium text-muted-foreground">
                 Phone
               </dt>
-              <dd className="mt-2 text-base text-foreground">To be provided</dd>
-            </div>
-            <div className="relative pl-14">
-              <span className="absolute top-0 left-0 flex size-10 items-center justify-center rounded-xl bg-secondary text-primary">
-                <MessageCircle className="size-5" aria-hidden="true" />
-              </span>
-              <dt className="text-sm font-medium text-muted-foreground">
-                WhatsApp
-              </dt>
-              <dd className="mt-2">
-                <a
-                  href="https://wa.me/2348113677288"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={contactLinkClass}
-                >
-                  +234 811 367 7288
-                </a>
-              </dd>
-            </div>
-            <div className="relative pl-14">
-              <span className="absolute top-0 left-0 flex size-10 items-center justify-center rounded-xl bg-secondary text-primary">
-                <MapPin className="size-5" aria-hidden="true" />
-              </span>
-              <dt className="text-sm font-medium text-muted-foreground">
-                Service Area
-              </dt>
-              <dd className="mt-2 text-base text-foreground">
-                Lagos &amp; Ogun State
-              </dd>
-            </div>
-          </dl>
-          <a
-            href="https://wa.me/2348113677288"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(
-              buttonVariants(),
-              "mt-10 h-12 w-full gap-3 rounded-xl px-5 sm:w-auto",
-            )}
-          >
-            <MessageCircle className="size-4" aria-hidden="true" />
-            Chat on WhatsApp
-          </a>
-        </section>
+              <dd className="mt-2 text-base text-foreground">To be provided</dd> */}
+              </div>
+              <div className="relative pl-14">
+                <span className="absolute top-0 left-0 flex size-10 items-center justify-center rounded-xl bg-secondary text-primary">
+                  <MessageCircle className="size-5" aria-hidden="true" />
+                </span>
+                <dt className="text-sm font-medium text-muted-foreground">
+                  WhatsApp
+                </dt>
+                <dd className="mt-2">
+                  <a
+                    href="https://wa.me/2348113677288"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={contactLinkClass}
+                  >
+                    +234 811 367 7288
+                  </a>
+                </dd>
+              </div>
+              <div className="relative pl-14">
+                <span className="absolute top-0 left-0 flex size-10 items-center justify-center rounded-xl bg-secondary text-primary">
+                  <MapPin className="size-5" aria-hidden="true" />
+                </span>
+                <dt className="text-sm font-medium text-muted-foreground">
+                  Service Area
+                </dt>
+                <dd className="mt-2 text-base text-foreground">Lagos</dd>
+                <dd className="mt-2 text-base text-foreground">Ogun</dd>
+              </div>
+            </dl>
+            <a
+              href="https://wa.me/2348113677288"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants(),
+                "mt-10 h-12 w-full gap-3 rounded-xl px-5 sm:w-auto",
+              )}
+            >
+              <MessageCircle className="size-4" aria-hidden="true" />
+              Chat on WhatsApp
+            </a>
+          </section>
 
-        <section
-          aria-labelledby="send-message-heading"
-          className="border-t border-border p-6 sm:p-10 lg:border-t-0 lg:border-l lg:p-12"
-        >
-          <h2
-            id="send-message-heading"
-            className="text-xs font-semibold tracking-[0.18em] text-primary sm:text-sm"
+          <section
+            aria-labelledby="send-message-heading"
+            className="border-t border-border p-6 sm:p-10 lg:border-t-0 lg:border-l lg:p-12"
           >
-            SEND US A MESSAGE
-          </h2>
-          <ContactForm />
-        </section>
-      </div>
+            <h2
+              id="send-message-heading"
+              className="text-xs font-semibold tracking-[0.18em] text-primary sm:text-sm"
+            >
+              SEND US A MESSAGE
+            </h2>
+            <ContactForm />
+          </section>
+        </div>
       </div>
 
       <section

@@ -31,9 +31,10 @@ const homeServices = [
     alt: "A healthcare professional checking a young child with a stethoscope",
     support: [
       "Wound dressing",
-      "Health management",
+      "Elderly and Geriatric Care",
       "Routine Vital Check",
       "Post-surgical care",
+      "Palliative and Support Care",
     ],
   },
   {
@@ -175,7 +176,7 @@ export default function ServicesPage() {
             id="home-care-heading"
             className="mt-5 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
           >
-            Care in the comfort of home.
+            Care in the comfort of your home.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             From a single visit to ongoing support, we build care around the
