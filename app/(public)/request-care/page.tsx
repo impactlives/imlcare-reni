@@ -23,8 +23,7 @@ export default function RequestCarePage() {
         <ul className="mt-10 grid gap-8 border-y border-border py-8 text-left sm:grid-cols-3">
           {preparation.map(({ icon: Icon, title, text }) => <li key={title}><Icon className="size-6 text-primary" aria-hidden="true" /><h3 className="mt-4 text-base font-semibold text-foreground">{title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p></li>)}
         </ul>
-        <p className="mx-auto mt-8 max-w-xl text-sm leading-relaxed text-muted-foreground"><strong className="text-foreground">UI preview:</strong> please use sample information. Online submissions are not open yet, and nothing is saved or sent.</p>
-        <Link href="/request-care/assessment" className={cn(buttonVariants({ variant: "emphasis" }), "mt-6 h-12 gap-3 rounded-xl px-7")}>Start Assessment <ArrowRight className="size-4" aria-hidden="true" /></Link>
+        <Link href="/request-care/assessment" className={cn(buttonVariants({ variant: "emphasis" }), "mt-10 h-12 gap-3 rounded-xl px-7")}>Start Assessment <ArrowRight className="size-4" aria-hidden="true" /></Link>
       </section>
     </>
   );

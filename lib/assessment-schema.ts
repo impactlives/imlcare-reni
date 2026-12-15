@@ -97,7 +97,7 @@ export const assessmentSchema = z.object({
     issue(["careDate"], "Choose today or a future date.");
   }
   if (!data.preferredTime) issue(["preferredTime"], "Choose a preferred time.");
-  if (!data.consent) issue(["consent"], "Please confirm permission before completing the preview.");
+  if (!data.consent) issue(["consent"], "Please confirm permission before submitting.");
 });
 
 export type AssessmentValues = z.infer<typeof assessmentSchema>;

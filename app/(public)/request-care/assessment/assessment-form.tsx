@@ -13,6 +13,7 @@ import { Stepper } from "@/components/ui/stepper";
 import { assessmentDefaults, assessmentSchema, careServices, companyReasons, dailyActivities, frequencies, healthQuestions, homeReasons, independenceLevels, preferredTimes, todayInLagos, type AssessmentValues } from "@/lib/assessment-schema";
 import { cn } from "@/lib/utils";
 import { AssessmentCheckboxField, AssessmentRadioField, AssessmentSelectField, AssessmentTextField } from "./assessment-fields";
+import { submitAssessment } from "./actions";
 
 const steps = ["Patient Info", "Care Needs", "Daily Living", "Health", "Schedule"] as const;
 const titles = ["Tell us about the person who needs care", "What type of support are you looking for?", "Daily Living & Independence", "Health & Care Information", "When would you like care to begin?"];
@@ -48,6 +49,7 @@ export default function AssessmentForm() {
   const [editing, setEditing] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [stepError, setStepError] = useState(false);
+  const [sendError, setSendError] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const isCompany = values.supportType === "Company Services";
@@ -77,8 +79,10 @@ export default function AssessmentForm() {
       setEditing(false);
       return;
     }
-    await form.handleSubmit(() => {
-      // UI preview only: do not persist, log or transmit assessment data.
+    setSendError(false);
+    await form.handleSubmit(async data => {
+      const result = await submitAssessment(data).catch(() => ({ ok: false as const }));
+      if (!result.ok) { setSendError(true); return; }
       form.reset(assessmentDefaults);
       setSubmitted(true);
       requestAnimationFrame(() => headingRef.current?.focus());
@@ -92,8 +96,8 @@ export default function AssessmentForm() {
   if (submitted) return <section aria-labelledby="assessment-success-heading" className="mx-auto max-w-2xl rounded-2xl border border-border bg-card px-6 py-12 text-center sm:px-10">
     <CheckCircle2 className="mx-auto size-14 text-success" strokeWidth={1.5} aria-hidden="true" />
     <h2 id="assessment-success-heading" ref={headingRef} tabIndex={-1} className="mt-6 text-3xl font-semibold tracking-tight text-foreground outline-none">Thank you.</h2>
-    <p className="mt-4 text-lg font-medium text-foreground">Your care request preview is complete.</p>
-    <p className="mt-4 text-base leading-relaxed text-muted-foreground">This is a preview. Your information has not been saved or sent, and no care request has been received. Chat with our team to discuss the next steps.</p>
+    <p className="mt-4 text-lg font-medium text-foreground">We have received your care request.</p>
+    <p className="mt-4 text-base leading-relaxed text-muted-foreground">Our care team will review your details and contact you to discuss the next steps. If your need is urgent, chat with us on WhatsApp.</p>
     <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
       <a href="https://wa.me/2348113677288" target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), "h-12 gap-2 rounded-xl px-6")}><MessageCircle className="size-4" aria-hidden="true" />Chat With Us on WhatsApp</a>
       <Link href="/" className={cn(buttonVariants({ variant: "outline" }), "h-12 rounded-xl px-6")}>Return Home</Link>
@@ -102,13 +106,12 @@ export default function AssessmentForm() {
 
   return <FormProvider {...form}>
     <div className="mx-auto max-w-4xl">
-      <div className="mb-6 rounded-xl border border-primary/15 bg-secondary px-4 py-3 text-sm leading-relaxed text-secondary-foreground"><strong>UI preview.</strong> Please use sample information. Nothing is saved or sent. Refreshing this page or completing the preview clears your answers.</div>
       <div ref={panelRef} className="scroll-mt-28 rounded-2xl border border-border bg-card p-5 sm:p-8">
         <Stepper steps={steps} currentStep={step} onStepClick={index => { if (review) edit(index); else moveTo(index); }} />
         <div className="mt-7 border-t border-border pt-7">
           <p aria-live="polite" className="text-xs font-semibold tracking-[0.12em] text-primary">{review ? "REVIEW YOUR ASSESSMENT" : `STEP ${step + 1} OF 5, ${steps[step].toUpperCase()}`}</p>
           <h2 ref={headingRef} tabIndex={-1} className="mt-3 scroll-mt-28 text-2xl leading-tight font-semibold tracking-tight text-foreground outline-none sm:text-3xl">{review ? "Please check your information" : titles[step]}</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{review ? "Review each section before completing the preview. You can edit any of your answers." : descriptions[step]}</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{review ? "Review each section before submitting. You can edit any of your answers." : descriptions[step]}</p>
           {!review && <p className="mt-2 text-xs text-muted-foreground">Fields marked <span className="text-brand-magenta">*</span> are required.</p>}
         </div>
         <form noValidate onSubmit={navigate} className="mt-7" autoComplete="off">
@@ -175,14 +178,15 @@ export default function AssessmentForm() {
               <Controller name="consent" control={form.control} render={({ field, fieldState }) => <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor="assessment-consent" className="flex w-full items-start gap-3 text-sm leading-relaxed"><Checkbox ref={field.ref} id="assessment-consent" checked={field.value} onCheckedChange={field.onChange} onBlur={field.onBlur} aria-invalid={fieldState.invalid} aria-describedby={fieldState.invalid ? "consent-error" : undefined} className="mt-1 shrink-0" /><span>I have permission to provide this information and agree that Impact Lives Care may contact me about this request.</span></FieldLabel>
                 {fieldState.invalid && <FieldError id="consent-error" errors={[fieldState.error]} />}
-                <p className="text-xs leading-relaxed text-muted-foreground">The final privacy policy will be available before online submissions open. This preview does not send your information.</p>
+                <p className="text-xs leading-relaxed text-muted-foreground">Your answers are sent to the Impact Lives Care team and used only to arrange your care.</p>
               </Field>} />
             </>}
           </div>
           {stepError && <p role="alert" className="mt-5 text-sm text-destructive">Please check the highlighted fields before continuing.</p>}
+          {sendError && <p role="alert" className="mt-5 text-sm text-destructive">Sorry, we couldn&apos;t send your request. Please try again, or <a href="https://wa.me/2348113677288" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-4">chat with us on WhatsApp</a>.</p>}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
             {step > 0 ? <Button type="button" variant="outline" onClick={() => { setEditing(false); moveTo(step - 1); }} className="h-12 gap-2 rounded-xl px-5"><ArrowLeft className="size-4" aria-hidden="true" />Back</Button> : <Link href="/request-care" className="rounded-sm text-sm font-medium text-muted-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">Back to Request Care</Link>}
-            <Button type="submit" variant="emphasis" className="h-12 gap-2 rounded-xl px-5" disabled={form.formState.isSubmitting}>{review ? "Submit Assessment" : editing ? "Save & Return to Review" : step === 4 ? "Review Assessment" : "Continue"}{review ? <ClipboardCheck className="size-4" aria-hidden="true" /> : <ArrowRight className="size-4" aria-hidden="true" />}</Button>
+            <Button type="submit" variant="emphasis" className="h-12 gap-2 rounded-xl px-5" disabled={form.formState.isSubmitting}>{review ? (form.formState.isSubmitting ? "Sending…" : "Submit Assessment") : editing ? "Save & Return to Review" : step === 4 ? "Review Assessment" : "Continue"}{review ? <ClipboardCheck className="size-4" aria-hidden="true" /> : <ArrowRight className="size-4" aria-hidden="true" />}</Button>
           </div>
         </form>
       </div>
