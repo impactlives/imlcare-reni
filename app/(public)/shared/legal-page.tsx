@@ -16,7 +16,7 @@ export default function LegalPage({ title, description, sections, related }: { t
             </ul>
           </nav>
           <div className="min-w-0 max-w-3xl">
-            <p className="text-sm text-muted-foreground">Last updated: <time dateTime="2026-10-10">10 October 2026</time></p>
+            <p className="text-sm text-muted-foreground">Last updated: <time dateTime="2026-12-18">18 December 2026</time></p>
             <p className="mt-5 text-lg leading-relaxed text-body-text">{description}</p>
             <div className="mt-10 space-y-10">
               {sections.map(section => (

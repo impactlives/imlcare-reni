@@ -7,7 +7,7 @@ const sections: LegalSection[] = [
     "id": "about-terms",
     "title": "1. About these terms",
     "paragraphs": [
-      "These terms apply to your use of the Impact Lives Care Ltd website and its enquiry and preview features. Please read them alongside our Privacy Policy. If you do not agree, please stop using the website. These website terms do not replace an individual care agreement, clinical consent or your rights under applicable law."
+      "These terms apply to your use of the Impact Lives Care Ltd website and its contact and care request forms. Please read them alongside our Privacy Policy. If you do not agree, please stop using the website. These website terms do not replace an individual care agreement, clinical consent or your rights under applicable law."
     ]
   },
   {
@@ -23,7 +23,7 @@ const sections: LegalSection[] = [
     "title": "3. Enquiries and care arrangements",
     "paragraphs": [
       "Sending an enquiry does not confirm an appointment, create a care agreement or guarantee that a particular professional or service is available. Our team must confirm suitability, availability, scope of care, location, timing and any required consent before a service begins.",
-      "The online care assessment is a preview only. Completing it does not send a care request or reserve a service. The contact form opens an email draft, which you must send yourself. Contact our team directly to arrange care.",
+      "Submitting the online care assessment sends your care request to our team, and the contact form sends your message to us directly. A submitted request does not reserve a service or confirm a start date. Our team will review it and contact you to discuss your needs and the next steps. If you do not hear from us, or your need is urgent, please call or message us on WhatsApp.",
       "Any confirmed services will be governed by a separate agreement that explains the care plan, responsibilities, fees, payment arrangements, cancellation and refund terms. We do not set cancellation fees or refund conditions through these website terms. Applicable consumer rights continue to apply."
     ]
   },
@@ -31,8 +31,8 @@ const sections: LegalSection[] = [
     "id": "responsibilities",
     "title": "4. Your responsibilities",
     "paragraphs": [
-      "Provide accurate information when contacting us and tell us about relevant changes when arranging care. Do not impersonate another person, submit information without authority, or share someone else?s confidential information without permission or another lawful basis.",
-      "When making arrangements for a child or another person, you must have the appropriate authority. Care depends on the patient?s consent or another applicable lawful basis, and professional assessment; an enquiry alone is not consent to treatment."
+      "Provide accurate information when contacting us and tell us about relevant changes when arranging care. Do not impersonate another person, submit information without authority, or share someone else's confidential information without permission or another lawful basis.",
+      "When making arrangements for a child or another person, you must have the appropriate authority. Care depends on the patient's consent or another applicable lawful basis, and professional assessment; an enquiry alone is not consent to treatment."
     ]
   },
   {
