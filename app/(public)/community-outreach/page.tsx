@@ -99,7 +99,7 @@ export default function CommunityOutreachPage() {
             aria-label="Video from an Impact Lives community outreach"
             className="aspect-video w-full rounded-3xl bg-muted object-cover"
           >
-            <source src="/renivideo1.mp4" type="video/mp4" />
+            <source src="/newvideoiml.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
           <figcaption className="mt-3 text-sm text-muted-foreground">

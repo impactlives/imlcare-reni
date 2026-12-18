@@ -24,7 +24,7 @@ export const outreachPhotos: OutreachPhoto[] = [
   {
     src: "/outreachhomepage.jpeg",
     alt: "Impact Lives volunteers carrying out tests for community members at the outreach laboratory tent",
-    caption: "Free laboratory tests",
+    caption: "Vital check",
     width: 1080,
     height: 607,
   },
