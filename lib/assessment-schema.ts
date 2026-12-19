@@ -28,11 +28,17 @@ export const healthQuestions = [
   { value: "medication", label: "Is the client currently taking medication?" },
 ] as const;
 export const frequencies = ["One Time", "Daily", "Weekly", "Monthly"] as const;
-export const preferredTimes = ["Morning", "Afternoon", "Evening", "Night"] as const;
+export const preferredTimes = ["Morning (10am)", "Afternoon (2pm)"] as const;
 
 export function todayInLagos(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
   return ["year", "month", "day"].map(type => parts.find(part => part.type === type)?.value).join("-");
+}
+
+function isValidDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
 const phone = z.string().trim().min(1, "Enter a phone number.").refine(value => /^[+\d\s()\-]+$/.test(value) && value.replace(/\D/g, "").length >= 7 && value.replace(/\D/g, "").length <= 15, "Enter a valid phone number with 7 to 15 digits.");
@@ -45,6 +51,7 @@ export const assessmentSchema = z.object({
   age: z.string().trim().regex(/^\d{1,3}$/, "Enter an age between 0 and 130.").refine(value => Number(value) <= 130, "Enter an age between 0 and 130."),
   gender: z.enum(["", "Female", "Male", "Other", "Prefer not to say"]),
   phone,
+  email: z.string().trim().min(1, "Enter an email address.").max(254).pipe(z.email("Enter a valid email address.")),
   address: z.string().trim().min(5, "Enter the home address.").max(500),
   emergencyName: z.string().trim().min(2, "Enter the emergency contact's name.").max(150),
   emergencyPhone: phone,
@@ -66,7 +73,8 @@ export const assessmentSchema = z.object({
   medication: yesNo,
   medicationDetails: details,
   frequency: z.enum(["", ...frequencies]),
-  careDate: z.string(),
+  careDateFrom: z.string(),
+  careDateTo: z.string(),
   preferredTime: z.enum(["", ...preferredTimes]),
   consent: z.boolean(),
 }).superRefine((data, ctx) => {
@@ -90,11 +98,19 @@ export const assessmentSchema = z.object({
     if (data.companyReasons.includes("Other organizational healthcare needs") && !data.otherCompany) issue(["otherCompany"], "Please describe your organization's needs.");
   }
   if (!(data.supportType === "Home Care" && data.service === "live-in-care") && !data.frequency) issue(["frequency"], "Choose a care frequency.");
-  const date = new Date(`${data.careDate}T00:00:00Z`);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(data.careDate) || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== data.careDate) {
-    issue(["careDate"], "Choose a valid care date.");
-  } else if (data.careDate < todayInLagos()) {
-    issue(["careDate"], "Choose today or a future date.");
+  const fromValid = isValidDate(data.careDateFrom);
+  const toValid = isValidDate(data.careDateTo);
+  if (!fromValid) {
+    issue(["careDateFrom"], "Choose a valid start date.");
+  } else if (data.careDateFrom < todayInLagos()) {
+    issue(["careDateFrom"], "Choose today or a future date.");
+  }
+  if (!toValid) {
+    issue(["careDateTo"], "Choose a valid end date.");
+  } else if (data.careDateTo < todayInLagos()) {
+    issue(["careDateTo"], "Choose today or a future date.");
+  } else if (fromValid && data.careDateTo < data.careDateFrom) {
+    issue(["careDateTo"], "The end date must be on or after the start date.");
   }
   if (!data.preferredTime) issue(["preferredTime"], "Choose a preferred time.");
   if (!data.consent) issue(["consent"], "Please confirm permission before submitting.");
@@ -103,9 +119,9 @@ export const assessmentSchema = z.object({
 export type AssessmentValues = z.infer<typeof assessmentSchema>;
 
 export const assessmentDefaults: AssessmentValues = {
-  fullName: "", age: "", gender: "", phone: "", address: "", emergencyName: "", emergencyPhone: "",
+  fullName: "", age: "", gender: "", phone: "", email: "", address: "", emergencyName: "", emergencyPhone: "",
   supportType: "Home Care", service: "unsure", homeReasons: [], companyReasons: [], otherHome: "", otherCompany: "", organizationName: "",
   dailyLiving: { eating: "", walking: "", bathing: "", dressing: "", transfer: "" },
   allergies: "", allergyDetails: "", oxygen: "", woundDressing: "", woundDetails: "", glucoseTesting: "", catheterCare: "", medication: "", medicationDetails: "",
-  frequency: "", careDate: "", preferredTime: "", consent: false,
+  frequency: "", careDateFrom: "", careDateTo: "", preferredTime: "", consent: false,
 };

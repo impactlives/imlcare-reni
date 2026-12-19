@@ -13,10 +13,17 @@ export type SubmitAssessmentResult = { ok: true } | { ok: false; error: "invalid
 
 type Section = EmailSection & { title: string };
 
+function formatCareDate(date: string) {
+  if (!date) return "";
+  return new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "2-digit", month: "long", year: "numeric" }).format(new Date(`${date}T00:00:00Z`));
+}
+
 function buildSections(v: AssessmentValues): Section[] {
   const isCompany = v.supportType === "Company Services";
   const liveIn = !isCompany && v.service === "live-in-care";
-  const careDate = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "2-digit", month: "long", year: "numeric" }).format(new Date(`${v.careDate}T00:00:00Z`));
+  const careDates = v.careDateTo
+    ? `${formatCareDate(v.careDateFrom)} to ${formatCareDate(v.careDateTo)}`
+    : formatCareDate(v.careDateFrom);
   const detailFor: Partial<Record<string, string>> = {
     allergies: v.allergies === "Yes" ? v.allergyDetails : "",
     woundDressing: v.woundDressing === "Yes" ? v.woundDetails : "",
@@ -34,6 +41,7 @@ function buildSections(v: AssessmentValues): Section[] {
         ["Age", v.age],
         ["Gender", v.gender],
         ["Phone", v.phone],
+        ["Email", v.email],
         ["Home Address", v.address],
         ["Emergency Contact", `${v.emergencyName}, ${v.emergencyPhone}`],
       ],
@@ -63,7 +71,7 @@ function buildSections(v: AssessmentValues): Section[] {
     title: "Requested Schedule",
     rows: [
       ["Frequency", liveIn ? "Live-in Care" : v.frequency],
-      ["Intended Care Date", careDate],
+      ["Intended Care Dates", careDates],
       ["Preferred Time", v.preferredTime],
     ],
   });
@@ -80,6 +88,7 @@ export async function submitAssessment(input: AssessmentValues): Promise<SubmitA
     subject: `New care request: ${values.supportType === "Company Services" ? values.organizationName : values.fullName}`,
     heading: "New care request",
     intro: "Submitted through the Request Care form on the website.",
+    replyTo: values.email,
     sections: buildSections(values),
   });
   return sent ? { ok: true } : { ok: false, error: "send-failed" };
