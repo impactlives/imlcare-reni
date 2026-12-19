@@ -76,6 +76,7 @@ export async function submitAssessment(input: AssessmentValues): Promise<SubmitA
 
   const values = parsed.data;
   const sent = await sendTeamEmail({
+    senderName: "IML Care Requests",
     subject: `New care request: ${values.supportType === "Company Services" ? values.organizationName : values.fullName}`,
     heading: "New care request",
     intro: "Submitted through the Request Care form on the website.",

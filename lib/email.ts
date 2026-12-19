@@ -39,19 +39,27 @@ export async function sendTeamEmail(options: {
   intro: string;
   sections: EmailSection[];
   replyTo?: string;
+  /** Sender name shown in the inbox, so each form is easy to tell apart and filter. */
+  senderName: string;
 }): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.error("sendTeamEmail: RESEND_API_KEY is not set");
     return false;
   }
+  const to = process.env.MAIL_TO ?? "admin@imlcare.com";
+  // MAIL_FROM may be "Name <address>" or a bare address; only the address is used, each form sets its own name.
+  // The address only needs to be on the verified domain; it does not need its own inbox.
+  const mailFrom = process.env.MAIL_FROM ?? "onboarding@resend.dev";
+  const fromAddress = mailFrom.match(/<([^>]+)>/)?.[1] ?? mailFrom.trim();
   const { error } = await new Resend(apiKey).emails.send({
-    from: process.env.MAIL_FROM ?? "Impact Lives Care <onboarding@resend.dev>",
-    to: process.env.MAIL_TO ?? "admin@imlcare.com",
+    from: `${options.senderName.replace(/["<>]/g, "")} <${fromAddress}>`,
+    to,
     subject: options.subject,
     html: toHtml(options.heading, options.intro, options.sections),
     text: toText(options.heading, options.sections),
-    ...(options.replyTo ? { replyTo: options.replyTo } : {}),
+    // Replies go to the visitor when we have their email, otherwise to the team inbox, never to the sender address.
+    replyTo: options.replyTo ?? to,
   });
   if (error) {
     console.error("sendTeamEmail: Resend error", error.name, error.message);

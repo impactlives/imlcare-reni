@@ -19,6 +19,7 @@ export async function submitContact(input: ContactInput): Promise<SubmitContactR
 
   const { name, email, phone, message } = parsed.data;
   const sent = await sendTeamEmail({
+    senderName: "IML Website Enquiries",
     subject: `Website enquiry from ${name}`,
     heading: "New website enquiry",
     intro: "Sent through the Contact form on the website. Reply to this email to answer them directly.",
